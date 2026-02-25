@@ -1,0 +1,215 @@
+import { RxCrossCircled } from "react-icons/rx";
+import { MdOutlineCheckCircle, MdErrorOutline } from "react-icons/md";
+import { FaCalendarAlt } from "react-icons/fa";
+import { IoExitOutline } from "react-icons/io5";
+import { GrNotes } from "react-icons/gr";
+import React from "react";
+
+interface LeaveDetailsModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  selectedId: number | null;
+  actionData: {
+    id: number;
+    type: "rejected" | "approved";
+  } | null;
+  setActionData: React.Dispatch<React.SetStateAction<{ id: number; type: "rejected" | "approved"; } | null>>;
+}
+
+export default function LeaveDetailsModal({
+  isOpen,
+  onClose,
+  selectedId,
+  actionData,
+  setActionData,
+}: LeaveDetailsModalProps) {
+  if (!isOpen) return null;
+
+  const isApproved =
+    actionData?.id === selectedId &&
+    actionData.type === "approved";
+
+  const isRejected =
+    actionData?.id === selectedId &&
+    actionData.type === "rejected";
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center">
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-black/40" onClick={onClose} />
+
+      {/* Modal */}
+      <div className="relative bg-white w-[320px] md:w-[480px] xl:w-[620px] rounded-3xl p-6 md:p-6 h-auto">
+
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-4">
+          <div className="flex items-center gap-4">
+            <img
+              src="/dp.svg"
+              alt="profile"
+              className="w-10 sm:w-12 h-10 sm:h-12 rounded-full object-cover"
+            />
+            <div>
+              <h2 className="text-xl xl:text-2xl font-semibold text-[#000000] whitespace-nowrap">
+                Rhea Agarwal
+              </h2>
+              <p className="text-[#999999]">Project Lead</p>
+            </div>
+          </div>
+
+          <button
+            className={`flex items-center gap-1 border px-3 py-1 rounded-full self-start md:self-auto
+              ${
+                selectedId === 2
+                  ? "bg-[#F7F7FF] border-[#FFF9EA] text-xs sm:text-base text-[#0698AD] font-semibold px-4"
+                  : [3,4,5,6].includes(selectedId ?? 0)
+                  ? "bg-[#FFF9EA] border-[#FFF9EA] text-xs sm:text-base text-[#B98500] font-semibold px-6"
+                  : "border-[#E6E6E6] text-xs md:text-sm xl:text-base text-[#888888]"
+              }`}
+          >
+            {![2,3,4,5,6].includes(selectedId ?? 0) && (
+              <MdErrorOutline className="text-xl" />
+            )}
+            <span>
+              {selectedId === 2
+                ? "Half Day"
+                : [3,4,5,6].includes(selectedId ?? 0)
+                ? "Leave"
+                : "Revoke Leave"}
+            </span>
+          </button>
+        </div>
+
+        {/* Dates */}
+        <div className="flex justify-between items-center mb-10 text-[#4D4D4D] px-2 md:px-4 xl:px-6">
+          <div>
+            <p className="text-xs xl:text-sm">From</p>
+            <div className="flex items-center gap-2">
+              <FaCalendarAlt className="text-black text-xs" />
+              <p className="font-semibold text-xs xl:text-base text-black">
+                10-06-2025
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <p className="text-[#999999] tracking-widest text-[10px] flex justify-center">
+              2 DAYS
+            </p>
+            <p className="text-[4px] text-black">
+              --------------------------------------------------------------
+            </p>
+          </div>
+
+          <div className="text-right">
+            <p className="text-xs xl:text-sm">To</p>
+            <div className="flex items-center gap-2">
+              <FaCalendarAlt className="text-black text-xs" />
+              <p className="font-semibold text-xs xl:text-base text-black">
+                10-06-2025
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Info Fields */}
+        <div className="space-y-8">
+
+          {selectedId !== 2 && (
+            <div className="relative mt-4">
+              <p className="absolute -top-2 left-4 bg-white px-2 text-xs text-[#B3B3B3] flex items-center gap-1">
+                <IoExitOutline className="text-[14px]" />
+                Leave Type
+              </p>
+              <div className="border border-[#8D99A5] rounded-lg p-4 text-[#8D99A5] pl-8">
+                Casual Leave
+              </div>
+            </div>
+          )}
+
+          <div className="relative mt-4">
+            <p className="absolute -top-2 left-4 bg-white px-2 text-xs text-[#B3B3B3] flex items-center gap-1">
+              <FaCalendarAlt className="text-[14px]" />
+              Requested on
+            </p>
+            <div className="border border-[#8D99A5] rounded-lg p-4 text-[#8D99A5] pl-8">
+              14-06-2025
+            </div>
+          </div>
+
+          <div className="relative mt-4">
+            <p className="absolute -top-2 left-4 bg-white px-2 text-xs text-[#B3B3B3] flex items-center gap-1">
+              <GrNotes className="text-[14px]" />
+              Remarks / Description
+            </p>
+            <div className="border border-[#8D99A5] rounded-lg p-4 text-[#8D99A5] pl-8">
+              Please approve my leave, Sir, Please !
+            </div>
+          </div>
+        </div>
+
+        {/* Buttons with Slide + Blur */}
+        <div className="flex gap-6 mt-10 relative">
+
+          {/* Overlay */}
+          <div
+            className={`absolute top-0 left-0 h-12 rounded-lg flex items-center justify-center
+              font-semibold text-white backdrop-blur-2xl border border-white/20 shadow-md
+              transform origin-left transition-all duration-700 ease-out
+              ${
+                isRejected
+                  ? "bg-[#F65244]/40 w-full scale-x-100"
+                  : isApproved
+                  ? "bg-[#B6B158]/30 w-full scale-x-100"
+                  : "w-0 scale-x-0"
+              }`}
+          >
+            {isRejected && (
+              <>
+                <RxCrossCircled className="mr-2" /> Rejected
+              </>
+            )}
+            {isApproved && (
+              <>
+                <MdOutlineCheckCircle className="mr-2" /> Approved
+              </>
+            )}
+          </div>
+
+          {/* Reject Button */}
+          <button
+            onClick={() =>
+              selectedId &&
+              setActionData({ id: selectedId, type: "rejected" })
+            }
+            className={`flex-1 h-12 rounded-lg text-white font-semibold transition-all duration-500
+              ${
+                isApproved || isRejected
+                  ? "opacity-0 pointer-events-none"
+                  : "bg-[#F65244] opacity-100"
+              }`}
+          >
+            <RxCrossCircled className="inline mr-2" /> Reject
+          </button>
+
+          {/* Approve Button */}
+          <button
+            onClick={() =>
+              selectedId &&
+              setActionData({ id: selectedId, type: "approved" })
+            }
+            className={`flex-1 h-12 rounded-lg text-white font-semibold transition-all duration-500
+              ${
+                isApproved || isRejected
+                  ? "opacity-0 pointer-events-none"
+                  : "bg-[#B6B158] opacity-100"
+              }`}
+          >
+            <MdOutlineCheckCircle className="inline mr-2" /> Approve
+          </button>
+
+        </div>
+      </div>
+    </div>
+  );
+}
