@@ -1,7 +1,7 @@
 import profile from "../assets/profile.svg";
 import { RxCrossCircled } from "react-icons/rx";
 import { MdOutlineCheckCircle } from "react-icons/md";
-import { TbDoorExit } from "react-icons/tb";
+import { GiExitDoor } from "react-icons/gi";
 import { useState } from "react";
 import LeavePopup from "../components/LeavePopUp";
 import RejectedPopUp from "../components/LeaveRejectPopUp";
@@ -42,9 +42,9 @@ const LeaveRequest = () => {
     <div className="bg-white shadow border rounded-xl w-full sm:w-76 xl:w-80 h-[350px] md:h-[460px] xl:h-[520px] flex flex-col relative p-3 sm:p-0">
       {/* Header */}
       <div className="p-4 sm:p-2">
-        <h2 className="text-base sm:text-lg font-semibold flex items-center justify-start sm:justify-center gap-2">
-          <TbDoorExit className="text-2xl sm:text-3xl" />
-          <span className="text-start">
+        <h2 className="text-base sm:text-lg font-semibold flex items-center justify-start sm:justify-start gap-2 sm:px-6">
+          <GiExitDoor className="text-2xl sm:text-3xl" />
+          <span className="text-start md:text-sm xl:text-lg whitespace-nowrap">
             Leave / Half-Day <br className="hidden sm:block" />
             Requests
           </span>
@@ -67,18 +67,18 @@ const LeaveRequest = () => {
                 <img
                   src={item.image}
                   alt="profile"
-                  className="w-10 md:w-10 xl:w-12 h-10 md:h-10 xl:h-12 rounded-full"
+                  className="w-10 md:w-8 xl:w-12 h-10 md:h-8 xl:h-12 rounded-full"
                 />
                 <div className="overflow-hidden">
-                  <p className="font-semibold text-sm md:text-sm xl:text-base text-[#000000] trunacte whitespace-nowrap">
+                  <p className="font-semibold text-sm md:text-[12px] xl:text-base text-[#000000] trunacte">
                     {item.name}
                   </p>
-                  <p className="text-xs md:text-xs xl:text-sm text-[#999999] whitespace-nowrap">
+                  <p className="text-xs md:text-xs xl:text-sm text-[#999999]">
                     {item.role}
                   </p>
                 </div>
                 <div
-                  className={`ml-auto text-right rounded-lg px-2 ${
+                  className={`ml-auto text-right rounded-lg px-2 md:px-1 xl:px-2 ${
                     item.type === "Leave" ? "bg-[#FFF9EA]" : "bg-[#F7F7FF]"
                   }`}
                 >
@@ -104,8 +104,8 @@ const LeaveRequest = () => {
                   -
                 </span>
                 <p>
-                  <span className="text-[#4D4D4D]">{item.to}</span> <br />
-                  <span className="text-[#000000] font-bold">10-06-2025</span>
+                  <span className="text-[#4D4D4D]">To</span> <br />
+                  <span className="text-[#000000] font-bold">{item.to}</span>
                 </p>
               </div>
 
@@ -113,7 +113,7 @@ const LeaveRequest = () => {
               <div className="relative w-full flex flex-col md:flex-row gap-2 mt-3">
                 {/* Reject */}
                 {status !== "approved" && (
-                  <div className="relative w-full md:flex-1 h-12 md:h-10 overflow-hidden rounded-lg">
+                  <div className="relative w-full md:flex-1 h-12 md:h-10 md:text-sm xl:text-base overflow-hidden rounded-lg">
                     <button
                       onClick={() => {
                         setSelectedId(item.id);
@@ -132,7 +132,7 @@ const LeaveRequest = () => {
         text-white rounded-lg
         ${status === "rejected" ? "opacity-0" : "opacity-100 bg-[#F65244]"}`}
                     >
-                      <RxCrossCircled className="inline mr-2" />
+                      <RxCrossCircled className="inline mr-2 text-lg md:text-sm xl:text-base" />
                       {status === "rejected" ? "Rejected" : "Reject"}
                     </button>
 
@@ -154,7 +154,7 @@ const LeaveRequest = () => {
 
                 {/* Approve */}
                 {status !== "rejected" && (
-                  <div className="relative w-full md:flex-1 h-12 md:h-10 overflow-hidden rounded-lg">
+                  <div className="relative w-full md:flex-1 h-12 md:h-10 md:text-sm xl:text-base overflow-hidden rounded-lg">
                     {/* Original Approve Button */}
                     <button
                       onClick={() => {
@@ -176,7 +176,7 @@ const LeaveRequest = () => {
         text-white rounded-lg
         ${status === "approved" ? "opacity-0" : "opacity-100 bg-[#B6B158]"}`}
                     >
-                      <MdOutlineCheckCircle className="inline mr-2" />
+                      <MdOutlineCheckCircle className="inline mr-2 text-lg md:text-sm xl:text-base" />
                       {status === "approved" ? "Approved" : "Approve"}
                     </button>
 

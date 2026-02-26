@@ -13,7 +13,9 @@ interface LeaveDetailsModalProps {
     id: number;
     type: "rejected" | "approved";
   } | null;
-  setActionData: React.Dispatch<React.SetStateAction<{ id: number; type: "rejected" | "approved"; } | null>>;
+  setActionData: React.Dispatch<
+    React.SetStateAction<{ id: number; type: "rejected" | "approved" } | null>
+  >;
 }
 
 export default function LeaveDetailsModal({
@@ -26,12 +28,10 @@ export default function LeaveDetailsModal({
   if (!isOpen) return null;
 
   const isApproved =
-    actionData?.id === selectedId &&
-    actionData.type === "approved";
+    actionData?.id === selectedId && actionData.type === "approved";
 
   const isRejected =
-    actionData?.id === selectedId &&
-    actionData.type === "rejected";
+    actionData?.id === selectedId && actionData.type === "rejected";
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
@@ -40,72 +40,74 @@ export default function LeaveDetailsModal({
 
       {/* Modal */}
       <div className="relative bg-white w-[320px] md:w-[480px] xl:w-[620px] rounded-3xl p-6 md:p-6 h-auto">
-
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-4">
           <div className="flex items-center gap-4">
             <img
               src="/dp.svg"
               alt="profile"
-              className="w-10 sm:w-12 h-10 sm:h-12 rounded-full object-cover"
+              className="w-10 md:w-11 xl:w-12 h-10 md:h-11 xl:h-12 rounded-full object-cover"
             />
             <div>
-              <h2 className="text-xl xl:text-2xl font-semibold text-[#000000] whitespace-nowrap">
+              <h2 className="text-base md:text-lg xl:text-2xl font-semibold text-[#000000] whitespace-nowrap">
                 Rhea Agarwal
               </h2>
-              <p className="text-[#999999]">Project Lead</p>
+              <p className="text-[#999999] text-xs md:text-sm xl:text-base">Project Lead</p>
             </div>
           </div>
 
           <button
-            className={`flex items-center gap-1 border px-3 py-1 rounded-full self-start md:self-auto
+            className={`flex items-center gap-1 border px-3 py-1 rounded-full self-start md:self-auto md:ml-12 xl:mr-16 whitespace-nowrap
               ${
                 selectedId === 2
-                  ? "bg-[#F7F7FF] border-[#FFF9EA] text-xs sm:text-base text-[#0698AD] font-semibold px-4"
-                  : [3,4,5,6].includes(selectedId ?? 0)
-                  ? "bg-[#FFF9EA] border-[#FFF9EA] text-xs sm:text-base text-[#B98500] font-semibold px-6"
-                  : "border-[#E6E6E6] text-xs md:text-sm xl:text-base text-[#888888]"
+                  ? "bg-[#F7F7FF] border-[#FFF9EA] text-xs md:text-sm xl:text-base text-[#0698AD] font-semibold px-4"
+                  : [1, 3, 4, 5, 6].includes(selectedId ?? 0)
+                    ? "bg-[#FFF9EA] border-[#FFF9EA] text-xs md:text-sm xl:text-base text-[#B98500] font-semibold px-6"
+                    : "border-[#E6E6E6] text-xs md:text-sm xl:text-base text-[#888888]"
               }`}
           >
-            {![2,3,4,5,6].includes(selectedId ?? 0) && (
-              <MdErrorOutline className="text-xl" />
+            {(selectedId === 2 || [1, 3, 4, 5, 6].includes(selectedId ?? 0)) && (
+              <span>{selectedId === 2 ? "Half Day" : "Leave"}</span>
             )}
-            <span>
-              {selectedId === 2
-                ? "Half Day"
-                : [3,4,5,6].includes(selectedId ?? 0)
-                ? "Leave"
-                : "Revoke Leave"}
-            </span>
+          </button>
+
+          <button
+            className={`flex items-center gap-1 border px-3 py-1 rounded-full self-start md:self-auto
+                  border-[#E6E6E6] "
+              }`}
+          >
+            <MdErrorOutline className="text-xl text-[#888888]" />
+            <span className="text-xs md:text-sm xl:text-base text-[#888888] whitespace-nowrap">
+              Revoke Leave</span>
           </button>
         </div>
 
         {/* Dates */}
         <div className="flex justify-between items-center mb-10 text-[#4D4D4D] px-2 md:px-4 xl:px-6">
           <div>
-            <p className="text-xs xl:text-sm">From</p>
+            <p className=" text-[10px] md:text-xs xl:text-sm">From</p>
             <div className="flex items-center gap-2">
               <FaCalendarAlt className="text-black text-xs" />
-              <p className="font-semibold text-xs xl:text-base text-black">
+              <p className="font-semibold text-[10px] md:text-xs xl:text-base text-black whitespace-nowrap">
                 10-06-2025
               </p>
             </div>
           </div>
 
           <div>
-            <p className="text-[#999999] tracking-widest text-[10px] flex justify-center">
+            <p className="text-[#999999] tracking-widest text-[8px] md:text-[10px] xl:text-[10px] flex justify-center">
               2 DAYS
             </p>
-            <p className="text-[4px] text-black">
+            <p className="text-[1.5px] md:text-[4px] xl:text-[4px] text-black">
               --------------------------------------------------------------
             </p>
           </div>
 
           <div className="text-right">
-            <p className="text-xs xl:text-sm">To</p>
+            <p className="text-[10px] md:text-xs xl:text-sm">To</p>
             <div className="flex items-center gap-2">
               <FaCalendarAlt className="text-black text-xs" />
-              <p className="font-semibold text-xs xl:text-base text-black">
+              <p className="font-semibold text-[10px] md:text-xs xl:text-base text-black whitespace-nowrap">
                 10-06-2025
               </p>
             </div>
@@ -114,35 +116,34 @@ export default function LeaveDetailsModal({
 
         {/* Info Fields */}
         <div className="space-y-8">
-
           {selectedId !== 2 && (
             <div className="relative mt-4">
-              <p className="absolute -top-2 left-4 bg-white px-2 text-xs text-[#B3B3B3] flex items-center gap-1">
-                <IoExitOutline className="text-[14px]" />
+              <p className="absolute -top-2 left-4 bg-white px-2 text-[8px] md:text-xs xl:text-xs text-[#B3B3B3] flex items-center gap-1">
+                <IoExitOutline className="text-[8px] md:text-[14px] xl:text-[14px]" />
                 Leave Type
               </p>
-              <div className="border border-[#8D99A5] rounded-lg p-4 text-[#8D99A5] pl-8">
+              <div className="border border-[#8D99A5] rounded-lg p-2 md:p-4 xl:p-4 text-xs md:text-base xl:text-base text-[#8D99A5] pl-8">
                 Casual Leave
               </div>
             </div>
           )}
 
           <div className="relative mt-4">
-            <p className="absolute -top-2 left-4 bg-white px-2 text-xs text-[#B3B3B3] flex items-center gap-1">
-              <FaCalendarAlt className="text-[14px]" />
+            <p className="absolute -top-2 left-4 bg-white px-2 text-[8px] md:text-xs xl:text-xs text-[#B3B3B3] flex items-center gap-1">
+              <FaCalendarAlt className="text-[8px] md:text-[14px] xl:text-[14px]" />
               Requested on
             </p>
-            <div className="border border-[#8D99A5] rounded-lg p-4 text-[#8D99A5] pl-8">
+            <div className="border border-[#8D99A5] rounded-lg p-2 md:p-4 xl:p-4 text-xs md:text-base xl:text-base text-[#8D99A5] pl-8">
               14-06-2025
             </div>
           </div>
 
           <div className="relative mt-4">
-            <p className="absolute -top-2 left-4 bg-white px-2 text-xs text-[#B3B3B3] flex items-center gap-1">
-              <GrNotes className="text-[14px]" />
+            <p className="absolute -top-2 left-4 bg-white px-2 text-[8px] md:text-xs xl:text-xs text-[#B3B3B3] flex items-center gap-1">
+              <GrNotes className="text-[8px] md:text-[14px] xl:text-[14px]" />
               Remarks / Description
             </p>
-            <div className="border border-[#8D99A5] rounded-lg p-4 text-[#8D99A5] pl-8">
+            <div className="border border-[#8D99A5] rounded-lg p-2 md:p-4 xl:p-4 text-xs md:text-base xl:text-base text-[#8D99A5] pl-8">
               Please approve my leave, Sir, Please !
             </div>
           </div>
@@ -150,7 +151,6 @@ export default function LeaveDetailsModal({
 
         {/* Buttons with Slide + Blur */}
         <div className="flex gap-6 mt-10 relative">
-
           {/* Overlay */}
           <div
             className={`absolute top-0 left-0 h-12 rounded-lg flex items-center justify-center
@@ -160,8 +160,8 @@ export default function LeaveDetailsModal({
                 isRejected
                   ? "bg-[#F65244]/40 w-full scale-x-100"
                   : isApproved
-                  ? "bg-[#B6B158]/30 w-full scale-x-100"
-                  : "w-0 scale-x-0"
+                    ? "bg-[#B6B158]/30 w-full scale-x-100"
+                    : "w-0 scale-x-0"
               }`}
           >
             {isRejected && (
@@ -179,10 +179,9 @@ export default function LeaveDetailsModal({
           {/* Reject Button */}
           <button
             onClick={() =>
-              selectedId &&
-              setActionData({ id: selectedId, type: "rejected" })
+              selectedId && setActionData({ id: selectedId, type: "rejected" })
             }
-            className={`flex-1 h-12 rounded-lg text-white font-semibold transition-all duration-500
+            className={`flex-1 h-10 md:h-12 xl:h-12 rounded-md sm:rounded-lg text-white font-semibold transition-all duration-500
               ${
                 isApproved || isRejected
                   ? "opacity-0 pointer-events-none"
@@ -195,10 +194,9 @@ export default function LeaveDetailsModal({
           {/* Approve Button */}
           <button
             onClick={() =>
-              selectedId &&
-              setActionData({ id: selectedId, type: "approved" })
+              selectedId && setActionData({ id: selectedId, type: "approved" })
             }
-            className={`flex-1 h-12 rounded-lg text-white font-semibold transition-all duration-500
+            className={`flex-1 h-10 md:h-12 xl:h-12 rounded-md sm:rounded-lg text-white font-semibold transition-all duration-500
               ${
                 isApproved || isRejected
                   ? "opacity-0 pointer-events-none"
@@ -207,7 +205,6 @@ export default function LeaveDetailsModal({
           >
             <MdOutlineCheckCircle className="inline mr-2" /> Approve
           </button>
-
         </div>
       </div>
     </div>

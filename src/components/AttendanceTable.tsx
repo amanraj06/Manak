@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { FaCalendarDays } from "react-icons/fa6";
@@ -12,6 +12,18 @@ interface Employee {
   role: string;
   profile: string;
 }
+
+interface Attendance {
+  id: number;
+  employeeId: string;
+  name: string;
+  role: string;
+  profile: string;
+  checkIn: string;
+  checkOut: string;
+  hours: string;
+}
+
 interface AttendanceTableProps {
   onEmployeeClick: (employee: Employee) => void;
 }
@@ -19,6 +31,288 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
   onEmployeeClick,
 }) => {
   const [selectedDate, setSelectedDate] = useState<Date | null>(new Date());
+  const [currentPage, setCurrentPage] = useState(1);
+  const [perPage, setPerPage] = useState(7);
+
+  const attendanceData: Attendance[] = [
+    {
+      id: 1,
+      employeeId: "64891",
+      name: "Akshitha Baldia",
+      role: "Project Lead",
+      profile: "/dp1.svg",
+      checkIn: "10:10 AM",
+      checkOut: "07:00 PM",
+      hours: "9 Hrs 10 Mins",
+    },
+    {
+      id: 2,
+      employeeId: "98712",
+      name: "Rhea Agarwal",
+      role: "Project Lead",
+      profile: "/dp2.svg",
+      checkIn: "10:15 AM",
+      checkOut: "07:10 PM",
+      hours: "9 Hrs",
+    },
+    {
+      id: 3,
+      employeeId: "98262",
+      name: "Aadarsh Surya N...",
+      role: "Project Lead",
+      profile: "/dp3.svg",
+      checkIn: "10:30 AM",
+      checkOut: "06:56 PM",
+      hours: "9 Hrs",
+    },
+    {
+      id: 4,
+      employeeId: "98421",
+      name: "Sai Teja",
+      role: "Project Lead",
+      profile: "/dp4.svg",
+      checkIn: "10:40 AM",
+      checkOut: "07:10 PM",
+      hours: "9 Hrs",
+    },
+    {
+      id: 5,
+      employeeId: "62198",
+      name: "Venkata Sumanth",
+      role: "Project Lead",
+      profile: "/dp5.svg",
+      checkIn: "09:49 AM",
+      checkOut: "07:05 PM",
+      hours: "9 Hrs",
+    },
+    {
+      id: 6,
+      employeeId: "62198",
+      name: "Venkata Sumanth",
+      role: "Project Lead",
+      profile: "/dp6.svg",
+      checkIn: "09:56 AM",
+      checkOut: "07:20 PM",
+      hours: "9 Hrs",
+    },
+    {
+      id: 7,
+      employeeId: "62198",
+      name: "Venkata Sumanth",
+      role: "Project Lead",
+      profile: "/dp7.svg",
+      checkIn: "10:50 AM",
+      checkOut: "07:16 PM",
+      hours: "9 Hrs",
+    },
+    {
+      id: 7,
+      employeeId: "62198",
+      name: "Venkata Sumanth",
+      role: "Project Lead",
+      profile: "/dp7.svg",
+      checkIn: "10:50 AM",
+      checkOut: "07:16 PM",
+      hours: "9 Hrs",
+    },
+    {
+      id: 7,
+      employeeId: "62198",
+      name: "Venkata Sumanth",
+      role: "Project Lead",
+      profile: "/dp7.svg",
+      checkIn: "10:50 AM",
+      checkOut: "07:16 PM",
+      hours: "9 Hrs",
+    },
+    {
+      id: 7,
+      employeeId: "62198",
+      name: "Venkata Sumanth",
+      role: "Project Lead",
+      profile: "/dp7.svg",
+      checkIn: "10:50 AM",
+      checkOut: "07:16 PM",
+      hours: "9 Hrs",
+    },
+    {
+      id: 7,
+      employeeId: "62198",
+      name: "Venkata Sumanth",
+      role: "Project Lead",
+      profile: "/dp7.svg",
+      checkIn: "10:50 AM",
+      checkOut: "07:16 PM",
+      hours: "9 Hrs",
+    },
+    {
+      id: 7,
+      employeeId: "62198",
+      name: "Venkata Sumanth",
+      role: "Project Lead",
+      profile: "/dp7.svg",
+      checkIn: "10:50 AM",
+      checkOut: "07:16 PM",
+      hours: "9 Hrs",
+    },
+    {
+      id: 7,
+      employeeId: "62198",
+      name: "Venkata Sumanth",
+      role: "Project Lead",
+      profile: "/dp7.svg",
+      checkIn: "10:50 AM",
+      checkOut: "07:16 PM",
+      hours: "9 Hrs",
+    },
+    {
+      id: 7,
+      employeeId: "62198",
+      name: "Venkata Sumanth",
+      role: "Project Lead",
+      profile: "/dp7.svg",
+      checkIn: "10:50 AM",
+      checkOut: "07:16 PM",
+      hours: "9 Hrs",
+    },
+    {
+      id: 7,
+      employeeId: "62198",
+      name: "Venkata Sumanth",
+      role: "Project Lead",
+      profile: "/dp7.svg",
+      checkIn: "10:50 AM",
+      checkOut: "07:16 PM",
+      hours: "9 Hrs",
+    },
+    {
+      id: 7,
+      employeeId: "62198",
+      name: "Venkata Sumanth",
+      role: "Project Lead",
+      profile: "/dp7.svg",
+      checkIn: "10:50 AM",
+      checkOut: "07:16 PM",
+      hours: "9 Hrs",
+    },
+    {
+      id: 7,
+      employeeId: "62198",
+      name: "Venkata Sumanth",
+      role: "Project Lead",
+      profile: "/dp7.svg",
+      checkIn: "10:50 AM",
+      checkOut: "07:16 PM",
+      hours: "9 Hrs",
+    },
+    {
+      id: 7,
+      employeeId: "62198",
+      name: "Venkata Sumanth",
+      role: "Project Lead",
+      profile: "/dp7.svg",
+      checkIn: "10:50 AM",
+      checkOut: "07:16 PM",
+      hours: "9 Hrs",
+    },
+    {
+      id: 7,
+      employeeId: "62198",
+      name: "Venkata Sumanth",
+      role: "Project Lead",
+      profile: "/dp7.svg",
+      checkIn: "10:50 AM",
+      checkOut: "07:16 PM",
+      hours: "9 Hrs",
+    },
+    {
+      id: 7,
+      employeeId: "62198",
+      name: "Venkata Sumanth",
+      role: "Project Lead",
+      profile: "/dp7.svg",
+      checkIn: "10:50 AM",
+      checkOut: "07:16 PM",
+      hours: "9 Hrs",
+    },
+    {
+      id: 7,
+      employeeId: "62198",
+      name: "Venkata Sumanth",
+      role: "Project Lead",
+      profile: "/dp7.svg",
+      checkIn: "10:50 AM",
+      checkOut: "07:16 PM",
+      hours: "9 Hrs",
+    },
+    {
+      id: 7,
+      employeeId: "62198",
+      name: "Venkata Sumanth",
+      role: "Project Lead",
+      profile: "/dp7.svg",
+      checkIn: "10:50 AM",
+      checkOut: "07:16 PM",
+      hours: "9 Hrs",
+    },
+    {
+      id: 7,
+      employeeId: "62198",
+      name: "Venkata Sumanth",
+      role: "Project Lead",
+      profile: "/dp7.svg",
+      checkIn: "10:50 AM",
+      checkOut: "07:16 PM",
+      hours: "9 Hrs",
+    },
+  ];
+
+  // 🔹 Pagination Logic
+  const totalPages = 10;
+
+  const paginatedData = useMemo(() => {
+    const start = (currentPage - 1) * perPage;
+    return attendanceData.slice(start, start + perPage);
+  }, [currentPage, perPage]);
+
+  const handlePrev = () => {
+    if (currentPage > 1) setCurrentPage((prev) => prev - 1);
+  };
+
+  const handleNext = () => {
+    if (currentPage < totalPages) setCurrentPage((prev) => prev + 1);
+  };
+
+  const getPageNumbers = (): (number | string)[] => {
+    const pages: (number | string)[] = [];
+
+    if (totalPages <= 5) {
+      for (let i = 1; i <= totalPages; i++) {
+        pages.push(i);
+      }
+    } else {
+      if (currentPage <= 3) {
+        pages.push(1, 2, 3, "...", totalPages);
+      } else if (currentPage >= totalPages - 2) {
+        pages.push(1, "...", totalPages - 2, totalPages - 1, totalPages);
+      } else {
+        pages.push(
+          1,
+          "...",
+          currentPage - 1,
+          currentPage,
+          currentPage + 1,
+          "...",
+          totalPages,
+        );
+      }
+    }
+
+    return pages;
+  };
+
+  const startEntry = (currentPage - 1) * perPage + 1;
+  const endEntry = Math.min(currentPage * perPage, attendanceData.length);
 
   return (
     <div className="grid col-span-5 gap-6">
@@ -85,477 +379,156 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
             </thead>
 
             <tbody className="md:text-xs xl:text-sm">
-              <tr
-                className="border-b cursor-pointer hover:bg-gray-50"
-                onClick={() =>
-                  onEmployeeClick({
-                    name: "Sai Teja",
-                    role: "Project Lead",
-                    profile: "/dp1.svg",
-                  })
-                }
-              >
-                <td className="py-2 px-2 md:px-4 text-[#000000] font-medium">64891</td>
-                <td className="py-2 px-2 md:px-4">
-                  <div className="flex items-center gap-2 md:gap-3">
-                    <img
-                      src="/dp1.svg"
-                      alt="profile"
-                      className="w-6 h-6 md:w-8 md:h-8 rounded-full object-cover flex-shrink-0"
-                    />
-                    <div className="text-left overflow-hidden">
-                      <p className="font-medium text-[#000000] truncate ">
-                        Akshitha Baldia
-                      </p>
-                      <p className="text-[10px] md:text-xs text-[#999999]">
-                        Project Lead
-                      </p>
+              {paginatedData.map((emp, index) => (
+                <tr
+                  key={`${emp.id}-${index}`}
+                  className="border-b cursor-pointer hover:bg-gray-50"
+                  onClick={() =>
+                    onEmployeeClick({
+                      name: emp.name,
+                      role: emp.role,
+                      profile: emp.profile,
+                    })
+                  }
+                >
+                  <td className="py-2 px-2 md:px-4 text-[#000000] font-medium">
+                    {emp.employeeId}
+                  </td>
+                  <td className="py-2 px-2 md:px-4">
+                    <div className="flex items-center gap-2 md:gap-3">
+                      <img
+                        src={emp.profile}
+                        alt="profile"
+                        className="w-6 h-6 md:w-8 md:h-8 rounded-full object-cover flex-shrink-0"
+                      />
+                      <div className="text-left overflow-hidden">
+                        <p className="font-medium text-[#000000] truncate ">
+                          {emp.name}
+                        </p>
+                        <p className="text-[10px] md:text-xs text-[#999999]">
+                          {emp.role}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                </td>
-                <td className="py-2 px-2 md:px-4 font-medium text-[#000000]">10:10 AM</td>
-                <td className="py-2 px-2 md:px-4 text-[#808080] whitespace-nowrap">
-                  <span className="text-[#E6E6E6]">────</span> 9 Hrs 10 Mins<span className="text-[#E6E6E6]">────</span>
-                </td>
-                <td className="py-2 px-2 md:px-4 font-medium text-[#000000]">07:00 PM</td>
-              </tr>
-
-              <tr className="border-b">
-                <td className="py-2 px-2 md:px-4 text-[#000000] font-medium">98712</td>
-                <td className="py-2 px-2 md:px-4">
-                  <div className="flex items-center gap-2 md:gap-3">
-                    <img
-                      src="/dp2.svg"
-                      alt="profile"
-                      className="w-6 h-6 md:w-8 md:h-8 rounded-full object-cover flex-shrink-0"
-                    />
-                    <div className="text-left overflow-hidden">
-                      <p className="text-[#000000] font-medium truncate">
-                        Rhea Agarwal
-                      </p>
-                      <p className="text-[10px] md:text-xs text-[#999999]">
-                        Project Lead
-                      </p>
-                    </div>
-                  </div>
-                </td>
-                <td className="py-2 px-2 md:px-4 text-[#000000] font-medium">10:15 AM</td>
-                <td className="py-2 px-2 md:px-4 text-[#808080]">
-                  <span className="text-[#E6E6E6]">────</span> 9 Hrs <span className="text-[#E6E6E6]">────</span>
-                </td>
-                <td className="py-2 px-2 md:px-4 text-[#000000] font-medium">07:10 PM</td>
-              </tr>
-
-              <tr className="border-b">
-                <td className="py-2 px-2 md:px-4 text-[#000000] font-medium">98262</td>
-                <td className="py-2 px-2 md:px-4">
-                  <div className="flex items-center gap-2 md:gap-3">
-                    <img
-                      src="/dp3.svg"
-                      alt="profile"
-                      className="w-6 h-6 md:w-8 md:h-8 rounded-full object-cover flex-shrink-0"
-                    />
-                    <div className="text-left overflow-hidden">
-                      <p className="text-[#000000] font-medium truncate">
-                        Aadarsh Surya N...
-                      </p>
-                      <p className="text-[10px] md:text-xs text-[#999999] font-medium">
-                        Project Lead
-                      </p>
-                    </div>
-                  </div>
-                </td>
-                <td className="py-2 px-2 md:px-4 text-[#000000] font-medium">10:30 AM</td>
-                <td className="py-2 px-2 md:px-4 text-[#808080]">
-                  <span className="text-[#E6E6E6]">────</span> 9 Hrs <span className="text-[#E6E6E6]">────</span>
-                </td>
-                <td className="py-2 px-2 md:px-4 text-[#000000] font-medium">06:56 PM</td>
-              </tr>
-
-              <tr className="border-b">
-                <td className="py-2 px-2 md:px-4 text-[#000000] font-medium">98421</td>
-                <td className="py-2 px-2 md:px-4">
-                  <div className="flex items-center gap-2 md:gap-3">
-                    <img
-                      src="/dp4.svg"
-                      alt="profile"
-                      className="w-6 h-6 md:w-8 md:h-8 rounded-full object-cover flex-shrink-0"
-                    />
-                    <div className="text-left overflow-hidden">
-                      <p className="text-[#000000] font-medium truncate">
-                        Sai Teja
-                      </p>
-                      <p className="text-[10px] md:text-xs text-[#999999] font-medium">
-                        Project Lead
-                      </p>
-                    </div>
-                  </div>
-                </td>
-                <td className="py-2 px-2 md:px-4 text-[#000000] font-medium">10:40 AM</td>
-                <td className="py-2 px-2 md:px-4 text-[#808080]">
-                  <span className="text-[#E6E6E6]">────</span> 9 Hrs <span className="text-[#E6E6E6]">────</span>
-                </td>
-                <td className="py-2 px-2 md:px-4 text-[#000000] font-medium">07:10 PM</td>
-              </tr>
-
-              <tr className="border-b">
-                <td className="py-2 px-2 md:px-4 text-[#000000] font-medium">62198</td>
-                <td className="py-2 px-2 md:px-4">
-                  <div className="flex items-center gap-2 md:gap-3">
-                    <img
-                      src="/dp5.svg"
-                      alt="profile"
-                      className="w-6 h-6 md:w-8 md:h-8 rounded-full object-cover flex-shrink-0"
-                    />
-                    <div className="text-left overflow-hidden">
-                      <p className="text-[#000000] font-medium truncate">
-                        Venkata Sumanth
-                      </p>
-                      <p className="text-[10px] md:text-xs text-[#999999] font-medium">
-                        Project Lead
-                      </p>
-                    </div>
-                  </div>
-                </td>
-                <td className="py-2 px-2 md:px-4 text-[#000000] font-medium">09:49 AM</td>
-                <td className="py-2 px-2 md:px-4  text-[#808080]">
-                  <span className="text-[#E6E6E6]">────</span> 9 Hrs <span className="text-[#E6E6E6]">────</span>
-                </td>
-                <td className="py-2 px-2 md:px-4 text-[#000000] font-medium">07:05 PM</td>
-              </tr>
-
-              <tr className="border-b">
-                <td className="py-2 px-2 md:px-4 text-[#000000] font-medium">62198</td>
-                <td className="py-2 px-2 md:px-4">
-                  <div className="flex items-center gap-2 md:gap-3">
-                    <img
-                      src="/dp6.svg"
-                      alt="profile"
-                      className="w-6 h-6 md:w-8 md:h-8 rounded-full object-cover flex-shrink-0"
-                    />
-                    <div className="text-left overflow-hidden">
-                      <p className="text-[#000000] font-medium truncate">
-                        Venkata Sumanth
-                      </p>
-                      <p className="text-[10px] sm:text-xs text-[#999999] font-medium">
-                        Project Lead
-                      </p>
-                    </div>
-                  </div>
-                </td>
-                <td className="py-2 px-2 md:px-4 text-[#000000] font-medium">09:56 AM</td>
-                <td className="py-2 px-2 md:px-4 text-[#808080]">
-                  <span className="text-[#E6E6E6]">────</span> 9 Hrs <span className="text-[#E6E6E6]">────</span>
-                </td>
-                <td className="py-2 px-2 md:px-4 text-[#000000] font-medium">07:20 PM</td>
-              </tr>
-
-              <tr className="border-b">
-                <td className="py-2 px-2 md:px-4 text-[#000000] font-medium">62198</td>
-                <td className="py-2 px-2 md:px-4">
-                  <div className="flex items-center gap-2 md:gap-3">
-                    <img
-                      src="/dp7.svg"
-                      alt="profile"
-                      className="w-6 h-6 md:w-8 md:h-8 rounded-full object-cover flex-shrink-0"
-                    />
-                    <div className="text-left overflow-hidden">
-                      <p className="text-[#000000] font-medium truncate">
-                        Venkata Sumanth
-                      </p>
-                      <p className="text-[10px] md:text-xs text-[#999999] font-medium">
-                        Project Lead
-                      </p>
-                    </div>
-                  </div>
-                </td>
-                <td className="py-2 px-2 md:px-4 text-[#000000] font-medium">10:50 AM</td>
-                <td className="py-2 px-2 md:px-4 text-[#808080]">
-                  <span className="text-[#E6E6E6]">────</span> 9 Hrs <span className="text-[#E6E6E6]">────</span>
-                </td>
-                <td className="py-2 px-2 md:px-4 text-[#000000] font-medium">07:16 PM</td>
-              </tr>
+                  </td>
+                  <td className="py-2 px-2 md:px-4 font-medium text-[#000000]">
+                    {emp.checkIn}
+                  </td>
+                  <td className="py-2 px-2 md:px-4 text-[#808080] whitespace-nowrap">
+                    <span className="text-[#E6E6E6]">────</span> {emp.hours}
+                    <span className="text-[#E6E6E6]">────</span>
+                  </td>
+                  <td className="py-2 px-2 md:px-4 font-medium text-[#000000]">
+                    {emp.checkOut}
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
 
-        <div className="hidden md:block xl:flex items-center justify-between px-6 py-4 border-b rounded-xl bg-white">
-          {/* Left Text */}
-          <p className="flex text-[10px] md:text-xs xl:text-sm text-[#868686] font-medium ml-8 md:justify-center">
-            Showing 1 to 7 of 54 results
-          </p>
-
-          {/* Pagination Controls */}
-          <div className="flex items-center gap-1 md:gap-3 md:justify-center">
-            <button className="text-[#CCCCCC] text-xs md:text-sm">Prev</button>
-
-            <button className="w-6 h-6 md:w-8 md:h-8 rounded-md bg-[#2F80ED] text-white text-xs md:text-sm">
-              1
-            </button>
-
-            <button className="w-6 h-6 md:w-8 md:h-8 rounded-md border text-[#284867] text-xs md:text-sm">
-              2
-            </button>
-
-            <button className="w-6 h-6 md:w-8 md:h-8 rounded-md border text-[#284867] text-xs md:text-sm">
-              3
-            </button>
-
-            <span className="px-2 text-[#284867]">...</span>
-
-            <button className="w-6 h-6 md:w-8 md:h-8 rounded-md border text-[#284867] text-xs md:text-sm">
-              10
-            </button>
-
-            <button className="text-xs md:text-sm text-[#284867]">Next</button>
-
-            {/* Per Page Dropdown */}
-            <select className="ml-4 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[#284867] bg-[#F0F0FF] text-xs sm:text-sm md:text-base outline-none">
-              <option>10 per page</option>
-              <option>20 per page</option>
-              <option>50 per page</option>
-            </select>
-          </div>
-        </div>
-
         {/* Mobile Card Layout */}
         <div className="md:hidden space-y-4">
-          <div className="bg-white shadow rounded-xl p-4 border cursor-pointer hover:bg-gray-50 transition"
-          onClick={() =>
-    onEmployeeClick({
-      name: "Akshith baldia",
-      role: "Project Lead",
-      profile: "/dp1.svg",
-    })
-     }>
-            {/* Profile */}
-            <div className="flex items-center gap-3 mb-3">
-              <img src="/dp1.svg" className="w-12 h-12 rounded-full" />
-              <div>
-                <p className="text-xs text-[#999999]">#64891</p>
-                <p className="font-semibold text-[#000000]">Akshith Baldia</p>
+          {paginatedData.map((emp) => (
+            <div
+              key={emp.id}
+              className="bg-white shadow rounded-xl p-4 border cursor-pointer hover:bg-gray-50 transition"
+              onClick={() =>
+                onEmployeeClick({
+                  name: emp.name,
+                  role: emp.role,
+                  profile: emp.profile,
+                })
+              }
+            >
+              {/* Profile */}
+              <div className="flex items-center gap-3 mb-3">
+                <img src={emp.profile} className="w-12 h-12 rounded-full" />
+                <div>
+                  <p className="text-xs text-[#999999]">#{emp.employeeId}</p>
+                  <p className="font-semibold text-[#000000]">{emp.name}</p>
+                </div>
+              </div>
+              {/* Time Section */}
+              <div className="flex justify-between text-sm text-[#999999] mb-2">
+                <div>
+                  <p>Check-In</p>
+                  <p className="font-semibold text-[#000000]">{emp.checkIn}</p>
+                </div>
+                <div className="text-center">
+                  <p className="text-[#000000] text-[6px]">-------------</p>
+                  <p className="text-xs text-[#999999]">{emp.hours}</p>
+                </div>
+                <div className="text-right">
+                  <p>Check-Out</p>
+                  <p className="font-semibold text-[#000000]">{emp.checkOut}</p>
+                </div>
               </div>
             </div>
-            {/* Time Section */}
-            <div className="flex justify-between text-sm text-[#999999] mb-2">
-              <div>
-                <p>Check-In</p>
-                <p className="font-semibold text-[#000000]">10:00 AM</p>
-              </div>
-              <div className="text-center">
-                <p className="text-[#000000] text-[6px]">-------------</p>
-                <p className="text-xs text-[#999999]">09 Hrs 10 mins</p>
-              </div>
-              <div className="text-right">
-                <p>Check-Out</p>
-                <p className="font-semibold text-[#000000]">07:00 PM</p>
-              </div>
-            </div>
-          </div>
+          ))}
+        </div>
 
-          <div className="bg-white shadow rounded-xl p-4 border">
-            {/* Profile */}
-            <div className="flex items-center gap-3 mb-3">
-              <img src="/dp2.svg" className="w-12 h-12 rounded-full" />
-              <div>
-                <p className="text-xs text-[#999999]">#98712</p>
-                <p className="font-semibold text-[#000000]">Rhea Agarwal</p>
-              </div>
-            </div>
-            {/* Time Section */}
-            <div className="flex justify-between text-sm text-[#999999] mb-2">
-              <div>
-                <p>Check-In</p>
-                <p className="font-semibold text-[#000000]">10:15 AM</p>
-              </div>
-              <div className="text-center">
-                <p className="text-[#000000] text-[6px]">-------------</p>
-                <p className="text-xs text-[#999999]">09 Hrs</p>
-              </div>
-              <div className="text-right">
-                <p>Check-Out</p>
-                <p className="font-semibold text-[#000000]">07:10 PM</p>
-              </div>
-            </div>
-          </div>
+        {/* Pagination (Desktop + Mobile Both) */}
+        <div className="md:block xl:flex items-center justify-between px-6 py-4 border-b rounded-xl bg-white">
+          <p className="flex text-[10px] md:text-xs xl:text-sm text-[#868686] font-medium ml-8 md:justify-center">
+            Showing {startEntry} to {endEntry} of {attendanceData.length}{" "}
+            results
+          </p>
 
-          <div className="bg-white shadow rounded-xl p-4 border">
-            {/* Profile */}
-            <div className="flex items-center gap-3 mb-3">
-              <img src="/dp3.svg" className="w-12 h-12 rounded-full" />
-              <div>
-                <p className="text-xs text-[#999999]">#98262</p>
-                <p className="font-semibold text-[#000000]">
-                  Aadarsh Surya N...
-                </p>
-              </div>
-            </div>
-            {/* Time Section */}
-            <div className="flex justify-between text-sm text-[#999999] mb-2">
-              <div>
-                <p>Check-In</p>
-                <p className="font-semibold text-[#000000]">10:30 AM</p>
-              </div>
-              <div className="text-center">
-                <p className="text-[#000000] text-[6px]">-------------</p>
-                <p className="text-xs text-[#999999]">09 Hrs</p>
-              </div>
-              <div className="text-right">
-                <p>Check-Out</p>
-                <p className="font-semibold text-[#000000]">06:56 PM</p>
-              </div>
-            </div>
-          </div>
+          <div className="flex items-center gap-1 md:gap-3 md:justify-center">
+            <button
+              onClick={handlePrev}
+              disabled={currentPage === 1}
+              className="text-[#CCCCCC] text-xs md:text-sm"
+            >
+              Prev
+            </button>
 
-          <div className="bg-white shadow rounded-xl p-4 border">
-            {/* Profile */}
-            <div className="flex items-center gap-3 mb-3">
-              <img src="/dp4.svg" className="w-12 h-12 rounded-full" />
-              <div>
-                <p className="text-xs text-[#999999]">#98421</p>
-                <p className="font-semibold text-[#000000]">Sai Teja</p>
-              </div>
-            </div>
-            {/* Time Section */}
-            <div className="flex justify-between text-sm text-[#999999] mb-2">
-              <div>
-                <p>Check-In</p>
-                <p className="font-semibold text-[#000000]">10:40 AM</p>
-              </div>
-              <div className="text-center">
-                <p className="text-[#000000] text-[6px]">-------------</p>
-                <p className="text-xs text-[#999999]">09 Hrs</p>
-              </div>
-              <div className="text-right">
-                <p>Check-Out</p>
-                <p className="font-semibold text-[#000000]">07:10 PM</p>
-              </div>
-            </div>
-          </div>
+            {getPageNumbers().map((page, index) =>
+              page === "..." ? (
+                <span key={index} className="px-2 text-[#284867]">
+                  ...
+                </span>
+              ) : (
+                <button
+                  key={index}
+                  onClick={() => setCurrentPage(Number(page))}
+                  className={`flex items-center justify-center w-6 h-6 md:w-8 md:h-8 rounded-md text-xs md:text-sm
+  ${
+    currentPage === page
+      ? "w-6 h-6 md:w-8 md:h-8 rounded-md bg-[#2F80ED] text-white text-xs md:text-sm"
+      : "w-6 h-6 md:w-8 md:h-8 rounded-md border text-[#284867] text-xs md:text-sm"
+  }`}
+                >
+                  {page}
+                </button>
+              ),
+            )}
 
-          <div className="bg-white shadow rounded-xl p-4 border">
-            {/* Profile */}
-            <div className="flex items-center gap-3 mb-3">
-              <img src="/dp5.svg" className="w-12 h-12 rounded-full" />
-              <div>
-                <p className="text-xs text-[#999999]">#62198</p>
-                <p className="font-semibold text-[#000000]">Venkata Sumanth</p>
-              </div>
-            </div>
-            {/* Time Section */}
-            <div className="flex justify-between text-sm text-[#999999] mb-2">
-              <div>
-                <p>Check-In</p>
-                <p className="font-semibold text-[#000000]">09:49 AM</p>
-              </div>
-              <div className="text-center">
-                <p className="text-[#000000] text-[6px]">-------------</p>
-                <p className="text-xs text-[#999999]">09 Hrs</p>
-              </div>
-              <div className="text-right">
-                <p>Check-Out</p>
-                <p className="font-semibold text-[#000000]">07:05 PM</p>
-              </div>
-            </div>
-          </div>
+            <button
+              onClick={handleNext}
+              disabled={currentPage === totalPages}
+              className="text-xs md:text-sm text-[#284867]"
+            >
+              Next
+            </button>
 
-          <div className="bg-white shadow rounded-xl p-4 border">
-            {/* Profile */}
-            <div className="flex items-center gap-3 mb-3">
-              <img src="/dp6.svg" className="w-12 h-12 rounded-full" />
-              <div>
-                <p className="text-xs text-[#999999]">#62198</p>
-                <p className="font-semibold text-[#000000]">Venkata Sumanth</p>
-              </div>
-            </div>
-            {/* Time Section */}
-            <div className="flex justify-between text-sm text-[#999999] mb-2">
-              <div>
-                <p>Check-In</p>
-                <p className="font-semibold text-[#000000]">09:56 AM</p>
-              </div>
-              <div className="text-center">
-                <p className="text-[#000000] text-[6px]">-------------</p>
-                <p className="text-xs text-[#999999]">09 Hrs</p>
-              </div>
-              <div className="text-right">
-                <p>Check-Out</p>
-                <p className="font-semibold text-[#000000]">07:20 PM</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-white shadow rounded-xl p-4 border">
-            {/* Profile */}
-            <div className="flex items-center gap-3 mb-3">
-              <img src="/dp7.svg" className="w-12 h-12 rounded-full" />
-              <div>
-                <p className="text-xs text-[#999999]">#62198</p>
-                <p className="font-semibold text-[#000000]">Venkata Sumanth</p>
-              </div>
-            </div>
-            {/* Time Section */}
-            <div className="flex justify-between text-sm text-[#999999] mb-2">
-              <div>
-                <p>Check-In</p>
-                <p className="font-semibold text-[#000000]">10:50 AM</p>
-              </div>
-              <div className="text-center">
-                <p className="text-[#000000] text-[6px]">-------------</p>
-                <p className="text-xs text-[#999999]">09 Hrs</p>
-              </div>
-              <div className="text-right">
-                <p>Check-Out</p>
-                <p className="font-semibold text-[#000000]">07:16 PM</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Mobile Pagination */}
-          <div className="md:hidden bg-white rounded-xl shadow border p-4 space-y-3">
-            {/* Result Text */}
-            <p className="text-xs text-[#868686] text-center">
-              Showing 1 to 7 of 54 results
-            </p>
-
-            {/* Buttons */}
-            <div className="flex items-center justify-center gap-2">
-              <button className="text-[#CCCCCC] text-xs">Prev</button>
-
-              <button className="w-7 h-7 rounded-md bg-[#2F80ED] text-white text-xs">
-                1
-              </button>
-
-              <button className="w-7 h-7 rounded-md border text-[#284867] text-xs">
-                2
-              </button>
-
-              <button className="w-7 h-7 rounded-md border text-[#284867] text-xs">
-                3
-              </button>
-
-              <span className="text-[#284867]">...</span>
-
-              <button className="w-7 h-7 rounded-md border text-[#284867] text-xs">
-                10
-              </button>
-
-              <button className="text-xs text-[#284867]">Next</button>
-            </div>
-
-            {/* Per Page */}
-            <div className="flex justify-center">
-              <select className="px-3 py-1.5 rounded-full text-[#284867] bg-[#F0F0FF] text-xs outline-none">
-                <option>10 per page</option>
-                <option>20 per page</option>
-                <option>50 per page</option>
-              </select>
-            </div>
+            <select
+              value={perPage}
+              onChange={(e) => {
+                setPerPage(Number(e.target.value));
+                setCurrentPage(1);
+              }}
+              className="ml-4 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[#284867] bg-[#F0F0FF] text-xs sm:text-sm md:text-base outline-none"
+            >
+              <option value={7}>7 per page</option>
+              <option value={10}>10 per page</option>
+              <option value={50}>50 per page</option>
+            </select>
           </div>
         </div>
       </div>
     </div>
   );
 };
-
 export default AttendanceTable;
