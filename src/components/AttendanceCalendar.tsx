@@ -129,7 +129,7 @@ const remainingDays = (7 - (totalBoxes % 7)) % 7;
               </div>
 
               {/* Date Range */}
-              <p className="text-sm text-[#828282]">
+              <div className="text-sm text-[#828282]">
                 {showMonthPicker && (
                   <div className="absolute right-0 mt-2 w-[200px] bg-white rounded-2xl shadow-2xl p-6 z-50">
                     {/* Year Header */}
@@ -139,11 +139,12 @@ const remainingDays = (7 - (totalBoxes % 7)) % 7;
                         className="text-lg text-[#444444]"
                       >
                         ❮
-                      </button>
+                      
 
                       <p className="font-semibold text-lg text-[#000000]">
                         {year}
                       </p>
+                      </button>
 
                       <button
                         onClick={() => {}}
@@ -185,7 +186,7 @@ const remainingDays = (7 - (totalBoxes % 7)) % 7;
                 {totalDays}{" "}
                 {currentDate.toLocaleString("default", { month: "short" })}{" "}
                 {year}
-              </p>
+              </div>
             </div>
           </div>
 
@@ -300,7 +301,7 @@ const remainingDays = (7 - (totalBoxes % 7)) % 7;
                 </span>
               </div>
 
-              <p className="text-sm text-gray-400">
+              <div className="text-sm text-gray-400">
                 {showMonthPicker && (
                   <div className="absolute right-0 mt-2 w-[240px] bg-white rounded-2xl shadow-2xl p-6 z-50">
                     {/* Year Header */}
@@ -356,7 +357,7 @@ const remainingDays = (7 - (totalBoxes % 7)) % 7;
                 {totalDays}{" "}
                 {currentDate.toLocaleString("default", { month: "short" })}{" "}
                 {year}
-              </p>
+              </div>
             </div>
           </div>
         </div>

@@ -106,7 +106,7 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
       hours: "9 Hrs",
     },
     {
-      id: 7,
+      id: 8,
       employeeId: "62198",
       name: "Venkata Sumanth",
       role: "Project Lead",
@@ -116,7 +116,7 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
       hours: "9 Hrs",
     },
     {
-      id: 7,
+      id: 9,
       employeeId: "62198",
       name: "Venkata Sumanth",
       role: "Project Lead",
@@ -126,7 +126,7 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
       hours: "9 Hrs",
     },
     {
-      id: 7,
+      id: 10,
       employeeId: "62198",
       name: "Venkata Sumanth",
       role: "Project Lead",
@@ -136,7 +136,7 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
       hours: "9 Hrs",
     },
     {
-      id: 7,
+      id: 11,
       employeeId: "62198",
       name: "Venkata Sumanth",
       role: "Project Lead",
@@ -146,7 +146,7 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
       hours: "9 Hrs",
     },
     {
-      id: 7,
+      id: 12,
       employeeId: "62198",
       name: "Venkata Sumanth",
       role: "Project Lead",
@@ -156,7 +156,7 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
       hours: "9 Hrs",
     },
     {
-      id: 7,
+      id: 13,
       employeeId: "62198",
       name: "Venkata Sumanth",
       role: "Project Lead",
@@ -166,7 +166,7 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
       hours: "9 Hrs",
     },
     {
-      id: 7,
+      id: 14,
       employeeId: "62198",
       name: "Venkata Sumanth",
       role: "Project Lead",
@@ -176,7 +176,7 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
       hours: "9 Hrs",
     },
     {
-      id: 7,
+      id: 15,
       employeeId: "62198",
       name: "Venkata Sumanth",
       role: "Project Lead",
@@ -186,7 +186,7 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
       hours: "9 Hrs",
     },
     {
-      id: 7,
+      id: 16,
       employeeId: "62198",
       name: "Venkata Sumanth",
       role: "Project Lead",
@@ -196,7 +196,7 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
       hours: "9 Hrs",
     },
     {
-      id: 7,
+      id: 17,
       employeeId: "62198",
       name: "Venkata Sumanth",
       role: "Project Lead",
@@ -206,7 +206,7 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
       hours: "9 Hrs",
     },
     {
-      id: 7,
+      id: 18,
       employeeId: "62198",
       name: "Venkata Sumanth",
       role: "Project Lead",
@@ -216,7 +216,7 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
       hours: "9 Hrs",
     },
     {
-      id: 7,
+      id: 19,
       employeeId: "62198",
       name: "Venkata Sumanth",
       role: "Project Lead",
@@ -226,7 +226,7 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
       hours: "9 Hrs",
     },
     {
-      id: 7,
+      id: 20,
       employeeId: "62198",
       name: "Venkata Sumanth",
       role: "Project Lead",
@@ -236,7 +236,7 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
       hours: "9 Hrs",
     },
     {
-      id: 7,
+      id: 21,
       employeeId: "62198",
       name: "Venkata Sumanth",
       role: "Project Lead",
@@ -246,7 +246,7 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
       hours: "9 Hrs",
     },
     {
-      id: 7,
+      id: 22,
       employeeId: "62198",
       name: "Venkata Sumanth",
       role: "Project Lead",
@@ -256,7 +256,7 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
       hours: "9 Hrs",
     },
     {
-      id: 7,
+      id: 23,
       employeeId: "62198",
       name: "Venkata Sumanth",
       role: "Project Lead",
@@ -268,7 +268,7 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
   ];
 
   // 🔹 Pagination Logic
-  const totalPages = 10;
+ const totalPages = Math.ceil(attendanceData.length / perPage);
 
   const paginatedData = useMemo(() => {
     const start = (currentPage - 1) * perPage;

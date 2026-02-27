@@ -6,7 +6,7 @@ import { useState } from "react";
 import LeavePopup from "../components/LeavePopUp";
 import RejectedPopUp from "../components/LeaveRejectPopUp";
 
-interface LeaveItem {
+export interface LeaveItem {
   id: number;
   name: string;
   role: string;
@@ -19,7 +19,7 @@ interface LeaveItem {
 const LeaveRequest = () => {
   const [isViewAllOpen, setIsViewAllOpen] = useState(false);
   const [isRejectedOpen, setIsRejectedOpen] = useState(false);
-  const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [selectedLeave, setSelectedLeave] = useState<LeaveItem | null>(null);
   const [actionData, setActionData] = useState<{
   id: number;
   type: "rejected" | "approved";
@@ -29,14 +29,14 @@ const LeaveRequest = () => {
     Record<number, "idle" | "rejected" | "approved">
   >({});
 
-  const leaveItems: LeaveItem[] = [
+  const [leaveItems]= useState<LeaveItem[]>([
     { id: 1, name: "Ankit Kumar", role: "Project Analyst", type: "Leave", from: "10-06-2025", to: "10-06-2025", image: profile, },
     { id: 2, name: "Sai Teja", role: "Project Analyst", type: "Half-Day", from: "11-06-2025", to: "11-06-2025", image: "/dp4.svg", },
     { id: 3, name: "Rhea Agarwal", role: "Project Analyst", type: "Leave", from: "12-06-2025", to: "12-06-2025", image: "/dp.svg", },
     { id: 4, name: "Akahitha Baldia", role: "Project Analyst", type: "Leave", from: "13-06-2025", to: "13-06-2025", image: "/dp1.svg", },
     { id: 5, name: "Venkata Sumanth", role: "Project Analyst", type: "Leave", from: "14-06-2025", to: "14-06-2025", image: "/dp6.svg", },
     { id: 6, name: "Aadarsh Surya N...", role: "Project Analyst", type: "Leave", from: "15-06-2025", to: "15-06-2025", image: "/dp3.svg", },
-  ];
+  ]);
 
   return (
     <div className="bg-white shadow border rounded-xl w-full sm:w-76 xl:w-80 h-[350px] md:h-[460px] xl:h-[520px] flex flex-col relative p-3 sm:p-0">
@@ -61,7 +61,7 @@ const LeaveRequest = () => {
               {/* User Info */}
               <div className="py-4 p-2 sm:p-3 mb-3 flex items-center gap-3 sm:gap-4"
               onClick={() => {
-                setSelectedId(item.id);
+                setSelectedLeave(item);
                 setIsRejectedOpen(true);
               }}>
                 <img
@@ -70,10 +70,10 @@ const LeaveRequest = () => {
                   className="w-10 md:w-8 xl:w-12 h-10 md:h-8 xl:h-12 rounded-full"
                 />
                 <div className="overflow-hidden">
-                  <p className="font-semibold text-sm md:text-[12px] xl:text-base text-[#000000] trunacte">
+                  <p className="font-semibold text-sm md:text-[12px] xl:text-base text-[#000000]  whitespace-nowrap truncate max-w-[180px]">
                     {item.name}
                   </p>
-                  <p className="text-xs md:text-xs xl:text-sm text-[#999999]">
+                  <p className="text-xs md:text-xs xl:text-sm text-[#999999] whitespace-nowrap">
                     {item.role}
                   </p>
                 </div>
@@ -110,13 +110,13 @@ const LeaveRequest = () => {
               </div>
 
               {/* Buttons */}
-              <div className="relative w-full flex flex-col md:flex-row gap-2 mt-3">
+              <div className="relative w-full flex flex-col md:flex-row gap-3 mt-3">
                 {/* Reject */}
                 {status !== "approved" && (
                   <div className="relative w-full md:flex-1 h-12 md:h-10 md:text-sm xl:text-base overflow-hidden rounded-lg">
                     <button
                       onClick={() => {
-                        setSelectedId(item.id);
+                        setSelectedLeave(item);
                         setActionData({ id: item.id, type: "rejected" });
 
                         if (status === "rejected") {
@@ -158,14 +158,12 @@ const LeaveRequest = () => {
                     {/* Original Approve Button */}
                     <button
                       onClick={() => {
-                        setSelectedId(item.id);
+                        setSelectedLeave(item);
                         setActionData({ id: item.id, type: "approved" });
 
                         if (status === "approved") {
-                          // Already approved → open popup
                           setIsRejectedOpen(true);
                         } else {
-                          // Pehli click → slide animation dikhe
                           setStatusMap((prev) => ({
                             ...prev,
                             [item.id]: "approved",
@@ -223,14 +221,16 @@ const LeaveRequest = () => {
       <LeavePopup
         isOpen={isViewAllOpen}
         onClose={() => setIsViewAllOpen(false)}
+        leaveData={leaveItems}
       />
 
       <RejectedPopUp
         isOpen={isRejectedOpen}
         onClose={() => setIsRejectedOpen(false)}
-        selectedId={selectedId}
+        leaveItem={selectedLeave}
         actionData={actionData}
         setActionData={setActionData}
+        setStatusMap={setStatusMap}
       />
     </div>
   );

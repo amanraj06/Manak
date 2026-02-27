@@ -4,34 +4,39 @@ import { FaCalendarAlt } from "react-icons/fa";
 import { IoExitOutline } from "react-icons/io5";
 import { GrNotes } from "react-icons/gr";
 import React from "react";
+import  type {LeaveItem}  from "../components/LeaveRequest";
 
 interface LeaveDetailsModalProps {
   isOpen: boolean;
   onClose: () => void;
-  selectedId: number | null;
+  leaveItem: LeaveItem | null;
   actionData: {
     id: number;
-    type: "rejected" | "approved";
+    type: "rejected" | "approved"
   } | null;
   setActionData: React.Dispatch<
     React.SetStateAction<{ id: number; type: "rejected" | "approved" } | null>
   >;
+  setStatusMap: React.Dispatch<
+  React.SetStateAction<Record<number, "idle" | "rejected" | "approved">>
+>;
 }
 
 export default function LeaveDetailsModal({
   isOpen,
   onClose,
-  selectedId,
+  leaveItem,
   actionData,
   setActionData,
+  setStatusMap,
 }: LeaveDetailsModalProps) {
-  if (!isOpen) return null;
+  if (!isOpen  || !leaveItem) return null;
 
   const isApproved =
-    actionData?.id === selectedId && actionData.type === "approved";
+    actionData?.id === leaveItem.id && actionData.type === "approved";
 
   const isRejected =
-    actionData?.id === selectedId && actionData.type === "rejected";
+    actionData?.id === leaveItem.id && actionData.type === "rejected";
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
@@ -44,37 +49,34 @@ export default function LeaveDetailsModal({
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-4">
           <div className="flex items-center gap-4">
             <img
-              src="/dp.svg"
+              src={leaveItem.image}
               alt="profile"
               className="w-10 md:w-11 xl:w-12 h-10 md:h-11 xl:h-12 rounded-full object-cover"
             />
-            <div>
-              <h2 className="text-base md:text-lg xl:text-2xl font-semibold text-[#000000] whitespace-nowrap">
-                Rhea Agarwal
+            <div className="flex items-center gap-2 flex-wrap">
+              <div className="min-w-0">
+              <h2 className="text-base md:text-lg xl:text-2xl font-semibold text-[#000000] whitespace-nowrap overflow-hidden text-ellipsis max-w-[180px]">
+                {leaveItem.name}
               </h2>
-              <p className="text-[#999999] text-xs md:text-sm xl:text-base">Project Lead</p>
+              <p className="text-[#999999] text-xs md:text-sm xl:text-base whitespace-nowrap">{leaveItem.role}</p>
             </div>
+
+          <button
+            className={`flex items-center gap-1 border px-3 py-1 rounded-full whitespace-nowrap
+              ${
+                leaveItem.type === "Half-Day"
+                  ? "bg-[#F7F7FF] border-[#FFF9EA] text-xs md:text-sm xl:text-base text-[#0698AD] font-semibold px-4"
+                    : "bg-[#FFF9EA] border-[#FFF9EA] text-xs md:text-sm xl:text-base text-[#B98500] font-semibold px-6"
+              }`}
+          >
+            {leaveItem.type}
+          </button>
+          </div>
           </div>
 
           <button
-            className={`flex items-center gap-1 border px-3 py-1 rounded-full self-start md:self-auto md:ml-12 xl:mr-16 whitespace-nowrap
-              ${
-                selectedId === 2
-                  ? "bg-[#F7F7FF] border-[#FFF9EA] text-xs md:text-sm xl:text-base text-[#0698AD] font-semibold px-4"
-                  : [1, 3, 4, 5, 6].includes(selectedId ?? 0)
-                    ? "bg-[#FFF9EA] border-[#FFF9EA] text-xs md:text-sm xl:text-base text-[#B98500] font-semibold px-6"
-                    : "border-[#E6E6E6] text-xs md:text-sm xl:text-base text-[#888888]"
-              }`}
-          >
-            {(selectedId === 2 || [1, 3, 4, 5, 6].includes(selectedId ?? 0)) && (
-              <span>{selectedId === 2 ? "Half Day" : "Leave"}</span>
-            )}
-          </button>
-
-          <button
-            className={`flex items-center gap-1 border px-3 py-1 rounded-full self-start md:self-auto
-                  border-[#E6E6E6] "
-              }`}
+            className="flex items-center gap-1 border px-3 py-1 rounded-full self-start md:self-auto
+                  border-[#E6E6E6]"
           >
             <MdErrorOutline className="text-xl text-[#888888]" />
             <span className="text-xs md:text-sm xl:text-base text-[#888888] whitespace-nowrap">
@@ -89,14 +91,14 @@ export default function LeaveDetailsModal({
             <div className="flex items-center gap-2">
               <FaCalendarAlt className="text-black text-xs" />
               <p className="font-semibold text-[10px] md:text-xs xl:text-base text-black whitespace-nowrap">
-                10-06-2025
+                {leaveItem.from}
               </p>
             </div>
           </div>
 
           <div>
             <p className="text-[#999999] tracking-widest text-[8px] md:text-[10px] xl:text-[10px] flex justify-center">
-              2 DAYS
+              {leaveItem.from === leaveItem.to ? "1 DAY" : "2 DAYS"}
             </p>
             <p className="text-[1.5px] md:text-[4px] xl:text-[4px] text-black">
               --------------------------------------------------------------
@@ -108,7 +110,7 @@ export default function LeaveDetailsModal({
             <div className="flex items-center gap-2">
               <FaCalendarAlt className="text-black text-xs" />
               <p className="font-semibold text-[10px] md:text-xs xl:text-base text-black whitespace-nowrap">
-                10-06-2025
+                {leaveItem.to}
               </p>
             </div>
           </div>
@@ -116,7 +118,7 @@ export default function LeaveDetailsModal({
 
         {/* Info Fields */}
         <div className="space-y-8">
-          {selectedId !== 2 && (
+          {leaveItem.type !== "Half-Day" && (
             <div className="relative mt-4">
               <p className="absolute -top-2 left-4 bg-white px-2 text-[8px] md:text-xs xl:text-xs text-[#B3B3B3] flex items-center gap-1">
                 <IoExitOutline className="text-[8px] md:text-[14px] xl:text-[14px]" />
@@ -153,15 +155,15 @@ export default function LeaveDetailsModal({
         <div className="flex gap-6 mt-10 relative">
           {/* Overlay */}
           <div
-            className={`absolute top-0 left-0 h-12 rounded-lg flex items-center justify-center
+            className={`absolute top-0 left-0 h-12 w-full rounded-lg flex items-center justify-center
               font-semibold text-white backdrop-blur-2xl border border-white/20 shadow-md
-              transform origin-left transition-all duration-700 ease-out
+              transform transition-transform duration-700 ease-out
               ${
                 isRejected
-                  ? "bg-[#F65244]/40 w-full scale-x-100"
+                  ? "bg-[#F65244]/40 left-0 origin-left scale-x-100"
                   : isApproved
-                    ? "bg-[#B6B158]/30 w-full scale-x-100"
-                    : "w-0 scale-x-0"
+                  ? "bg-[#B6B158]/30 right-0 origin-right scale-x-100"
+                  : "left-0 origin-left scale-x-0"
               }`}
           >
             {isRejected && (
@@ -178,9 +180,14 @@ export default function LeaveDetailsModal({
 
           {/* Reject Button */}
           <button
-            onClick={() =>
-              selectedId && setActionData({ id: selectedId, type: "rejected" })
-            }
+            onClick={() =>{
+    if (!leaveItem) return;
+    setActionData({ id: leaveItem.id, type: "rejected" });
+    setStatusMap((prev) => ({
+      ...prev,
+      [leaveItem.id]: "rejected",
+    }));
+  }}
             className={`flex-1 h-10 md:h-12 xl:h-12 rounded-md sm:rounded-lg text-white font-semibold transition-all duration-500
               ${
                 isApproved || isRejected
@@ -193,9 +200,14 @@ export default function LeaveDetailsModal({
 
           {/* Approve Button */}
           <button
-            onClick={() =>
-              selectedId && setActionData({ id: selectedId, type: "approved" })
-            }
+            onClick={() =>{
+    if (!leaveItem) return;
+    setActionData({ id: leaveItem.id, type: "approved" });
+    setStatusMap((prev) => ({
+      ...prev,
+      [leaveItem.id]: "approved",
+    }));
+  }}
             className={`flex-1 h-10 md:h-12 xl:h-12 rounded-md sm:rounded-lg text-white font-semibold transition-all duration-500
               ${
                 isApproved || isRejected

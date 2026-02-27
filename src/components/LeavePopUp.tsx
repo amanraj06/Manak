@@ -1,92 +1,41 @@
 import { useState } from "react";
-import profile from "../assets/profile.svg";
 import { RxCrossCircled } from "react-icons/rx";
 import { MdOutlineCheckCircle, MdHistory } from "react-icons/md";
 import { FaRegCalendarAlt } from "react-icons/fa";
-import React from "react";
+import type { LeaveItem } from "./LeaveRequest";
+
 
 interface LeavePopupProps {
   isOpen: boolean;
   onClose: () => void;
+  leaveData: LeaveItem[];
 }
 
-/* ---------------Leave Requests Data Array-------------- */
+const LeavePopup = ({
+  isOpen,
+  onClose,
+  leaveData,
+}: LeavePopupProps) => {
+  const [statusMap, setStatusMap] = useState<
+    Record<number, "idle" | "approved" | "rejected">
+  >({});
 
-interface LeaveRequestData {
-  id: number;
-  name: string;
-  role: string;
-  leaveType: string;
-  from: string;
-  to: string;
-  image: string;
-}
-
-const leaveRequests: LeaveRequestData[] = [
-  {
-    id: 1,
-    name: "Ankit Kumar",
-    role: "Project Analyst",
-    leaveType: "Casual Leave",
-    from: "10-06-2025",
-    to: "10-06-2025",
-    image: profile,
-  },
-  {
-    id: 2,
-    name: "Sai Teja",
-    role: "Project Analyst",
-    leaveType: "Half-Day",
-    from: "10-06-2025",
-    to: "10-06-2025",
-    image: "/dp4.svg",
-  },
-  {
-    id: 3,
-    name: "Rhea Agarwal",
-    role: "Project Analyst",
-    leaveType: "Sick Leave",
-    from: "10-06-2025",
-    to: "10-06-2025",
-    image: "/dp.svg",
-  },
-  {
-    id: 4,
-    name: "Venkata Sumanth",
-    role: "Project Analyst",
-    leaveType: "Casual Leave",
-    from: "10-06-2025",
-    to: "10-06-2025",
-    image: "/dp6.svg",
-  },
-  {
-    id: 5,
-    name: "Akshitha Baldia",
-    role: "Project Analyst",
-    leaveType: "Leave",
-    from: "10-06-2025",
-    to: "10-06-2025",
-    image: "/dp1.svg",
-  },
-  {
-    id: 6,
-    name: "Aadarsh Surya N...",
-    role: "Project Analyst",
-    leaveType: "Leave",
-    from: "10-06-2025",
-    to: "10-06-2025",
-    image: "/dp3.svg",
-  },
-];
-
-/* --------------Component----------------- */
-
-const LeavePopup: React.FC<LeavePopupProps> = ({ isOpen, onClose }) => {
-  const [actionData, setActionData] = useState<{
-  id: number;
-  type: "approved" | "rejected";
-} | null>(null);
   if (!isOpen) return null;
+
+  const handleAction = (
+    leave: LeaveItem,
+    type: "approved" | "rejected"
+  ) => {
+    const currentStatus = statusMap[leave.id] || "idle";
+    if (currentStatus === "idle") {
+      setStatusMap((prev) => ({
+        ...prev,
+        [leave.id]: type,
+      }));
+      return;
+    }
+    console.log(type, leave.name);;
+  };
 
   return (
     <div
@@ -111,15 +60,11 @@ const LeavePopup: React.FC<LeavePopupProps> = ({ isOpen, onClose }) => {
 
         {/* Leave Cards */}
         <div className="p-3 sm:p-4 overflow-y-auto flex-1 scrollbar-hide">
-          {leaveRequests.map((leave) => {
+          {leaveData.map((leave) => {
 
-            const isApproved =
-              actionData?.id === leave.id &&
-              actionData.type === "approved";
-
-            const isRejected =
-              actionData?.id === leave.id &&
-              actionData.type === "rejected";
+            const status = statusMap[leave.id] || "idle";
+            const isApproved = status === "approved";
+            const isRejected = status === "rejected";
 
             return (
             <div
@@ -147,13 +92,13 @@ const LeavePopup: React.FC<LeavePopupProps> = ({ isOpen, onClose }) => {
                 <div
                   className={`ml-auto text-right rounded-lg px-3 py-1
                   ${
-                    leave.leaveType === "Half-Day"
+                    leave.type === "Half-Day"
                       ? "bg-[#F7F7FF] text-[#0698AD]"
                       : "bg-[#FFF9EA] text-[#B98500]"
                   }`}
                 >
                   <span className="text-[10px] md:text-xs xl:text-base">
-                    {leave.leaveType}
+                    {leave.type}
                   </span>
                 </div>
               </div>
@@ -205,7 +150,7 @@ const LeavePopup: React.FC<LeavePopupProps> = ({ isOpen, onClose }) => {
 
   {/* Reject Button */}
   <button
-    onClick={() => setActionData({ id: leave.id, type: "rejected" })
+    onClick={() => handleAction(leave, "rejected")
   }
     className={`flex-1 h-12 rounded-lg text-white font-semibold transition-all duration-500
       ${isApproved || isRejected ? "opacity-0 pointer-events-none" : "bg-[#F65244] opacity-100"}`}
@@ -215,7 +160,7 @@ const LeavePopup: React.FC<LeavePopupProps> = ({ isOpen, onClose }) => {
 
   {/* Approve Button */}
   <button
-    onClick={() =>setActionData({ id: leave.id, type: "approved" })
+    onClick={() =>handleAction(leave, "approved")
     }
     className={`flex-1 h-12 rounded-lg text-white font-semibold transition-all duration-500
       ${isApproved || isRejected ? "opacity-0 pointer-events-none" : "bg-[#B6B158] opacity-100"}`}
