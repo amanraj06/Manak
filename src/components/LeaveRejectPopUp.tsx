@@ -30,7 +30,7 @@ export default function LeaveDetailsModal({
   setActionData,
   setStatusMap,
 }: LeaveDetailsModalProps) {
-  if (!isOpen  || !leaveItem) return null;
+  if (!leaveItem) return null;
 
   const isApproved =
     actionData?.id === leaveItem.id && actionData.type === "approved";
@@ -39,12 +39,19 @@ export default function LeaveDetailsModal({
     actionData?.id === leaveItem.id && actionData.type === "rejected";
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center">
+    <div className={`fixed inset-0 z-50 flex items-center justify-center pointer-events-none`}>
       {/* Overlay */}
-      <div className="absolute inset-0 bg-black/40" onClick={onClose} />
+      <div className={`absolute inset-0 bg-black/40 transition-opacity duration-500 ${
+        isOpen ? "opacity-100 pointer-events-auto" : "opacity-0"
+        }`}
+         onClick={onClose} 
+         />
 
       {/* Modal */}
-      <div className="relative bg-white w-[320px] md:w-[480px] xl:w-[620px] rounded-3xl p-6 md:p-6 h-auto">
+      <div className={`relative bg-white w-[320px] md:w-[480px] xl:w-[620px] rounded-3xl p-6 md:p-6 h-auto
+      transform transition-all duration-500 ease-in-out
+       ${isOpen ? "translate-y-0 opacity-100 scale-100" : "translate-y-full opacity-0 scale-95"}
+          pointer-events-auto`}>
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-4">
           <div className="flex items-center gap-4">

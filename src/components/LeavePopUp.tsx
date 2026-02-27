@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { RxCrossCircled } from "react-icons/rx";
 import { MdOutlineCheckCircle, MdHistory } from "react-icons/md";
 import { FaRegCalendarAlt } from "react-icons/fa";
@@ -19,8 +19,16 @@ const LeavePopup = ({
   const [statusMap, setStatusMap] = useState<
     Record<number, "idle" | "approved" | "rejected">
   >({});
+  const [animate, setAnimate] = useState(false);
 
-  if (!isOpen) return null;
+  useEffect(() => {
+    if (isOpen) setAnimate(true);
+  }, [isOpen]);
+
+  const handleClose = () => {
+    setAnimate(false);
+    setTimeout(() => onClose(), 300); // match animation duration
+  };
 
   const handleAction = (
     leave: LeaveItem,
@@ -37,13 +45,17 @@ const LeavePopup = ({
     console.log(type, leave.name);;
   };
 
+  if (!isOpen) return null;
+
   return (
     <div
       className="fixed inset-0 bg-black/40 flex items-center justify-center z-50"
-      onClick={onClose}
+      onClick={handleClose}
     >
       <div
-        className="bg-white rounded-xl relative w-[320px] md:w-[480px] xl:w-[620px] h-[44vh] md:h-[42vh] xl:h-[80vh] flex flex-col"
+        className={`bg-white rounded-xl relative w-[320px] md:w-[480px] xl:w-[620px] h-[44vh] md:h-[42vh] xl:h-[80vh] flex flex-col
+          transform transition-all duration-300 ease-in-out
+          ${animate ? "translate-y-0 opacity-100" : "translate-y-full opacity-0"}`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
