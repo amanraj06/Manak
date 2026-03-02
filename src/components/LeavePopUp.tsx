@@ -9,16 +9,20 @@ interface LeavePopupProps {
   isOpen: boolean;
   onClose: () => void;
   leaveData: LeaveItem[];
+  statusMap: Record<number, "idle" | "approved" | "rejected">;
+  setStatusMap: React.Dispatch<
+  React.SetStateAction<Record<number, "idle" | "approved" | "rejected">>
+  >;
 }
 
 const LeavePopup = ({
   isOpen,
   onClose,
   leaveData,
+  statusMap,
+  setStatusMap,
+  
 }: LeavePopupProps) => {
-  const [statusMap, setStatusMap] = useState<
-    Record<number, "idle" | "approved" | "rejected">
-  >({});
   const [animate, setAnimate] = useState(false);
 
   useEffect(() => {
@@ -53,7 +57,7 @@ const LeavePopup = ({
       onClick={handleClose}
     >
       <div
-        className={`bg-white rounded-xl relative w-[320px] md:w-[480px] xl:w-[620px] h-[44vh] md:h-[42vh] xl:h-[80vh] flex flex-col
+        className={`bg-white rounded-3xl relative w-[90vw] md:w-[480px] xl:w-[620px] max-h-[600px] md:max-h-[430px] xl:max-h-[530px] flex flex-col
           transform transition-all duration-300 ease-in-out
           ${animate ? "translate-y-0 opacity-100" : "translate-y-full opacity-0"}`}
         onClick={(e) => e.stopPropagation()}

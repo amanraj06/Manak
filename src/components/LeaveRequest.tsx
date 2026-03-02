@@ -222,6 +222,8 @@ const LeaveRequest = () => {
         isOpen={isViewAllOpen}
         onClose={() => setIsViewAllOpen(false)}
         leaveData={leaveItems}
+        statusMap={statusMap}
+        setStatusMap={setStatusMap}
       />
 
       <RejectedPopUp

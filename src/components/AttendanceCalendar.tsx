@@ -14,9 +14,10 @@ const AttendanceCalendar: React.FC<AttendanceCalendarProps> = ({
   role,
   profile,
 }) => {
-  const currentDate = new Date(2026, 0, 16);
+  const [currentDate, setCurrentDate] = useState<Date>(new Date());
+  const [showMonthPicker, setShowMonthPicker] = useState<boolean>(false);
 
-  const year = currentDate.getFullYear();
+  const [year, setYear] = useState<number>(new Date().getFullYear());
   const month = currentDate.getMonth();
   const totalDays = new Date(year, month + 1, 0).getDate();
 
@@ -73,9 +74,8 @@ const AttendanceCalendar: React.FC<AttendanceCalendarProps> = ({
     return "";
   };
 
-  const [showMonthPicker, setShowMonthPicker] = useState(false);
   const totalBoxes = firstDay + totalDays;
-const remainingDays = (7 - (totalBoxes % 7)) % 7;
+  const remainingDays = (7 - (totalBoxes % 7)) % 7;
 
   return (
     <>
@@ -135,19 +135,17 @@ const remainingDays = (7 - (totalBoxes % 7)) % 7;
                     {/* Year Header */}
                     <div className="flex items-center justify-between mb-2">
                       <button
-                        onClick={() => {}}
+                        onClick={() => setYear((prev: number) => prev - 1)}
                         className="text-lg text-[#444444]"
                       >
                         ❮
-                      
-
-                      <p className="font-semibold text-lg text-[#000000]">
-                        {year}
-                      </p>
+                        <p className="font-semibold text-lg text-[#000000]">
+                          {year}
+                        </p>
                       </button>
 
                       <button
-                        onClick={() => {}}
+                        onClick={() => setYear((prev: number) => prev + 1)}
                         className="text-lg text-[#444444]"
                       >
                         ❯
@@ -224,7 +222,10 @@ const remainingDays = (7 - (totalBoxes % 7)) % 7;
                 const status = attendanceData[date];
 
                 return (
-                  <div key={date} className="border text-[#252525] text-xs pt-2 pb-12 relative">
+                  <div
+                    key={date}
+                    className="border text-[#252525] text-xs pt-2 pb-12 relative"
+                  >
                     {date}
                     {status && (
                       <span
@@ -237,17 +238,16 @@ const remainingDays = (7 - (totalBoxes % 7)) % 7;
                 );
               })}
               {/* Empty after 31 */}
-  {Array.from({ length: remainingDays }).map((_, i) => (
-    <div key={`end-${i}`} className="pb-12"></div>
-  ))}
+              {Array.from({ length: remainingDays }).map((_, i) => (
+                <div key={`end-${i}`} className="pb-12"></div>
+              ))}
             </div>
           </div>
         </div>
       </div>
 
+      {/*Desktop*/}
 
-     {/*Desktop*/}
-      
       <div className="hidden sm:block bg-[#FFFFFF] min-h-screen max-w-7xl mx-auto">
         {/* Header */}
         <div className="flex items-center justify-between py-6">
@@ -307,7 +307,7 @@ const remainingDays = (7 - (totalBoxes % 7)) % 7;
                     {/* Year Header */}
                     <div className="flex items-center justify-between mb-4">
                       <button
-                        onClick={() => {}}
+                        onClick={() => setYear((prev) => prev - 1)}
                         className="text-lg text-[#444444]"
                       >
                         ❮
@@ -318,7 +318,7 @@ const remainingDays = (7 - (totalBoxes % 7)) % 7;
                       </p>
 
                       <button
-                        onClick={() => {}}
+                        onClick={() => setYear((prev) => prev + 1)}
                         className="text-lg text-[#444444]"
                       >
                         ❯
@@ -340,9 +340,16 @@ const remainingDays = (7 - (totalBoxes % 7)) % 7;
                         "Oct",
                         "Nov",
                         "Dec",
-                      ].map((month) => (
+                      ].map((month, index) => (
                         <button
                           key={month}
+                          onClick={() => {
+                            const newDate = new Date(currentDate);
+                            newDate.setMonth(index);
+                            newDate.setFullYear(year);
+                            setCurrentDate(newDate);
+                            setShowMonthPicker(false);
+                          }}
                           className="py-0.5 rounded-xl text-sm font-medium hover:bg-gray-100"
                         >
                           {month}
@@ -403,12 +410,12 @@ const remainingDays = (7 - (totalBoxes % 7)) % 7;
             })}
 
             {/* Empty After Month Ends */}
-  {Array.from({ length: remainingDays }).map((_, i) => (
-    <div
-      key={`end-${i}`}
-      className="border min-h-[60px] sm:min-h-[100px]"
-    />
-  ))}
+            {Array.from({ length: remainingDays }).map((_, i) => (
+              <div
+                key={`end-${i}`}
+                className="border min-h-[60px] sm:min-h-[100px]"
+              />
+            ))}
           </div>
         </div>
       </div>

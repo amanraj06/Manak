@@ -33,6 +33,8 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
   const [selectedDate, setSelectedDate] = useState<Date | null>(new Date());
   const [currentPage, setCurrentPage] = useState(1);
   const [perPage, setPerPage] = useState(7);
+  const [showFilter, setShowFilter] = useState(false);
+  const [filterType, setFilterType] = useState<string | null>(null);
 
   const attendanceData: Attendance[] = [
     {
@@ -267,12 +269,25 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
     },
   ];
 
-  // 🔹 Pagination Logic
- const totalPages = Math.ceil(attendanceData.length / perPage);
+  const filteredData = useMemo(() => {
+  let data = [...attendanceData];
+
+  if (filterType === "late") {
+    data = data.filter((emp) => {
+      const hour = parseInt(emp.checkIn.split(":")[0]);
+      return hour >= 10;
+    });
+  }
+
+  return data;
+}, [filterType, attendanceData]);
+
+  // Pagination Logic
+ const totalPages = Math.ceil(filteredData.length / perPage);
 
   const paginatedData = useMemo(() => {
     const start = (currentPage - 1) * perPage;
-    return attendanceData.slice(start, start + perPage);
+    return filteredData.slice(start, start + perPage);
   }, [currentPage, perPage]);
 
   const handlePrev = () => {
@@ -284,35 +299,19 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
   };
 
   const getPageNumbers = (): (number | string)[] => {
-    const pages: (number | string)[] = [];
+  const pages: (number | string)[] = [];
 
-    if (totalPages <= 5) {
-      for (let i = 1; i <= totalPages; i++) {
-        pages.push(i);
-      }
-    } else {
-      if (currentPage <= 3) {
-        pages.push(1, 2, 3, "...", totalPages);
-      } else if (currentPage >= totalPages - 2) {
-        pages.push(1, "...", totalPages - 2, totalPages - 1, totalPages);
-      } else {
-        pages.push(
-          1,
-          "...",
-          currentPage - 1,
-          currentPage,
-          currentPage + 1,
-          "...",
-          totalPages,
-        );
-      }
-    }
+  if (totalPages <= 3) {
+    for (let i = 1; i <= totalPages; i++) pages.push(i);
+  } else {
+    pages.push(1, 2, 3, "...", totalPages);
+  }
 
-    return pages;
-  };
+  return pages;
+};
 
   const startEntry = (currentPage - 1) * perPage + 1;
-  const endEntry = Math.min(currentPage * perPage, attendanceData.length);
+  const endEntry = Math.min(currentPage * perPage, filteredData.length);
 
   return (
     <div className="grid col-span-5 gap-6">
@@ -320,6 +319,7 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
         <h2 className="text-2xl md:text-xl xl:text-3xl text-[#000000] font-semibold">
           Attendance Overview
         </h2>
+        
         <div className="flex items-center gap-4">
           {/*Calender*/}
           <DatePicker
@@ -336,20 +336,51 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
           />
 
           {/* Filter */}
-          <button className="hidden sm:flex w-full sm:w-auto items-center justify-center sm:justify-start gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-full border border-[#E7E7E7] text-[#637381] text-sm sm:text-base">
-            <HiOutlineFilter className="text-base sm:text-lg" />
-            <span>Filter</span>
-          </button>
+          <div className="relative">
+  <button
+    onClick={() => setShowFilter(!showFilter)}
+    className="hidden sm:flex w-full sm:w-auto items-center justify-center sm:justify-start gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-full border border-[#E7E7E7] text-[#637381] text-sm sm:text-base"
+  >
+    <HiOutlineFilter className="text-base sm:text-lg" />
+    <span>Filter</span>
+  </button>
+
+  {showFilter && (
+    <div className="absolute right-0 mt-2 bg-white shadow-lg rounded-lg p-3 w-40 z-50">
+      <button
+        onClick={() => {
+          setFilterType("late");
+          setShowFilter(false);
+          setCurrentPage(1);
+        }}
+        className="block w-full text-left px-2 py-1 hover:bg-gray-100 text-sm"
+      >
+        Late Check-In
+      </button>
+
+      <button
+        onClick={() => {
+          setFilterType(null);
+          setShowFilter(false);
+          setCurrentPage(1);
+        }}
+        className="block w-full text-left px-2 py-1 hover:bg-gray-100 text-sm"
+      >
+        Clear Filter
+      </button>
+    </div>
+  )}
+</div>
         </div>
       </div>
 
       {/*Table*/}
       <div className="bg-white border-t shadow rounded-xl md:w-full xl:w-full overflow-hidden">
         <div className="hidden md:block w-full overflow-x-auto md:overflow-x-auto xl:overflow-x-hidden">
-          <table className="min-w-[700px] md:min-w-[600px] lg:min-w-[700px] text-center table-auto">
+          <table className="min-w-[700px] md:min-w-[600px] lg:min-w-[700px] text-center table-fixed w-full">
             <thead>
               <tr className="text-[#D52819] bg-[#FFF8F7] text-[10px] md:text-xs xl:text-sm">
-                <th className="py-3 font-semibold">
+                <th className="py-3 font-semibold w-[15%]">
                   <div className="flex items-center justify-center px-2 md:px-6 xl:px-8 gap-2 whitespace-nowrap ">
                     <FaIdCardAlt className="text-xs xl:text-sm" />
                     Employee ID
@@ -469,13 +500,13 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
         </div>
 
         {/* Pagination (Desktop + Mobile Both) */}
-        <div className="md:block xl:flex items-center justify-between px-6 py-4 border-b rounded-xl bg-white">
-          <p className="flex text-[10px] md:text-xs xl:text-sm text-[#868686] font-medium ml-8 md:justify-center">
-            Showing {startEntry} to {endEntry} of {attendanceData.length}{" "}
+        <div className="md:block xl:flex items-center justify-between px-5 py-4 border-b rounded-xl bg-white">
+          <p className="flex text-[10px] md:text-xs xl:text-[13px] text-[#868686] font-medium  md:justify-end py-2">
+            Showing {startEntry} to {endEntry} of {filteredData.length}{" "}
             results
           </p>
 
-          <div className="flex items-center gap-1 md:gap-3 md:justify-center">
+          <div className="flex items-center gap-1 md:gap-4 md:justify-center xl:px-18">
             <button
               onClick={handlePrev}
               disabled={currentPage === 1}
@@ -496,8 +527,8 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
                   className={`flex items-center justify-center w-6 h-6 md:w-8 md:h-8 rounded-md text-xs md:text-sm
   ${
     currentPage === page
-      ? "w-6 h-6 md:w-8 md:h-8 rounded-md bg-[#2F80ED] text-white text-xs md:text-sm"
-      : "w-6 h-6 md:w-8 md:h-8 rounded-md border text-[#284867] text-xs md:text-sm"
+      ? "bg-[#2F80ED] text-white border-none"
+              : "border text-[#284867]"
   }`}
                 >
                   {page}
@@ -519,7 +550,7 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
                 setPerPage(Number(e.target.value));
                 setCurrentPage(1);
               }}
-              className="ml-4 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[#284867] bg-[#F0F0FF] text-xs sm:text-sm md:text-base outline-none"
+              className="xl:ml-20 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[#284867] bg-[#F0F0FF] text-xs sm:text-sm md:text-base outline-none"
             >
               <option value={7}>7 per page</option>
               <option value={10}>10 per page</option>
