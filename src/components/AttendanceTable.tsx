@@ -288,7 +288,7 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
   const paginatedData = useMemo(() => {
     const start = (currentPage - 1) * perPage;
     return filteredData.slice(start, start + perPage);
-  }, [currentPage, perPage]);
+  }, [currentPage, perPage, filteredData]);
 
   const handlePrev = () => {
     if (currentPage > 1) setCurrentPage((prev) => prev - 1);
@@ -325,6 +325,8 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
           <DatePicker
             selected={selectedDate}
             onChange={(date: Date | null) => setSelectedDate(date)}
+            popperPlacement="bottom-start"
+            popperClassName="custom-datepicker"
             customInput={
               <button className="flex items-center justify-center sm:justify-start gap-2 px-6 sm:px-4 py-2 sm:py-2 rounded-full border border-[#BBBDE4] bg-[#F0F0FF] text-[#2D328F] text-sm sm:text-base">
                 <FaCalendarDays />
@@ -501,12 +503,12 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
 
         {/* Pagination (Desktop + Mobile Both) */}
         <div className="md:block xl:flex items-center justify-between px-5 py-4 border-b rounded-xl bg-white">
-          <p className="flex text-[10px] md:text-xs xl:text-[13px] text-[#868686] font-medium  md:justify-end py-2">
+          <p className="flex text-[10px] md:text-xs xl:text-[13px] text-[#868686] font-medium  md:justify-start py-2">
             Showing {startEntry} to {endEntry} of {filteredData.length}{" "}
             results
           </p>
 
-          <div className="flex items-center gap-1 md:gap-4 md:justify-center xl:px-18">
+          <div className="flex flex-wrap items-center gap-1 md:gap-4 md:justify-start xl:px-18">
             <button
               onClick={handlePrev}
               disabled={currentPage === 1}
@@ -550,7 +552,7 @@ const AttendanceTable: React.FC<AttendanceTableProps> = ({
                 setPerPage(Number(e.target.value));
                 setCurrentPage(1);
               }}
-              className="xl:ml-20 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[#284867] bg-[#F0F0FF] text-xs sm:text-sm md:text-base outline-none"
+              className="xl:ml-20 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[#284867] bg-[#F0F0FF] text-xs sm:text-sm md:text-base outline-none md:justify-end"
             >
               <option value={7}>7 per page</option>
               <option value={10}>10 per page</option>

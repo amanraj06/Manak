@@ -139,10 +139,11 @@ const AttendanceCalendar: React.FC<AttendanceCalendarProps> = ({
                         className="text-lg text-[#444444]"
                       >
                         ❮
+                        </button>
                         <p className="font-semibold text-lg text-[#000000]">
                           {year}
                         </p>
-                      </button>
+                      
 
                       <button
                         onClick={() => setYear((prev: number) => prev + 1)}
@@ -167,10 +168,17 @@ const AttendanceCalendar: React.FC<AttendanceCalendarProps> = ({
                         "Oct",
                         "Nov",
                         "Dec",
-                      ].map((month) => (
+                      ].map((month, index) => (
                         <button
                           key={month}
-                          className="py-0.5 rounded-xl text-sm font-medium"
+                          onClick={() => {
+                            const newDate = new Date(currentDate);
+                            newDate.setMonth(index);
+                            newDate.setFullYear(year);
+                            setCurrentDate(newDate);
+                            setShowMonthPicker(false);
+                          }}
+                          className="py-0.5 rounded-xl text-sm font-medium hover:bg-black"
                         >
                           {month}
                         </button>
@@ -301,7 +309,7 @@ const AttendanceCalendar: React.FC<AttendanceCalendarProps> = ({
                 </span>
               </div>
 
-              <div className="text-sm text-gray-400">
+              <div className="text-sm text-gray-[#828282]">
                 {showMonthPicker && (
                   <div className="absolute right-0 mt-2 w-[240px] bg-white rounded-2xl shadow-2xl p-6 z-50">
                     {/* Year Header */}
